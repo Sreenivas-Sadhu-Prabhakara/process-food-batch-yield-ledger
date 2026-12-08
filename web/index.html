@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Process-Food Batch Yield Ledger · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Batch Yield Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food processing · India and the Philippines</p>
+    <h1>What a finished kilo really costs, batch by batch</h1>
+    <p class="lede">Log each batch: what went in and from which lot, what roasting, frying, grinding and sieving took out, and what came off the line. The ledger works out true yield, cost per finished kilogram, how steady your batches are, and which batches a supplier lot went into.</p>
+    <div class="who">
+      <span class="pill">Masala, pickle, namkeen, chicharon, roastery units</span>
+      <span class="pill reg">Batch / lot code on every pack · FSSAI · PH FDA LTO</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="log" aria-pressed="true">Log a batch</button>
+    <button type="button" data-tab="batches" aria-pressed="false">Batches</button>
+    <button type="button" data-tab="products" aria-pressed="false">Products &amp; consistency</button>
+    <button type="button" data-tab="price" aria-pressed="false">Price from real cost</button>
+    <button type="button" data-tab="trace" aria-pressed="false">Trace a lot</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── log a batch ───────── -->
+  <section class="card panel" id="panel-log">
+    <h2 id="form-title">Log a production batch</h2>
+    <form id="batch-form" novalidate>
+      <div class="row3">
+        <div class="field">
+          <label for="b-product">Product</label>
+          <input type="text" id="b-product" list="product-list" autocomplete="off" required>
+          <datalist id="product-list"></datalist>
+        </div>
+        <div class="field">
+          <label for="b-date">Production date</label>
+          <div class="inp"><input type="date" id="b-date" required></div>
+        </div>
+        <div class="field">
+          <label for="b-code">Batch code <span class="hint">as printed on the pack</span></label>
+          <div class="codeline">
+            <input type="text" id="b-code" autocomplete="off" required>
+            <button type="button" class="btn ghost small" id="suggest-code" title="Suggest PREFIX-YYMMDD-NN">Suggest</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub">Inputs <span class="hint">every raw material, oil and salt charged to the batch, with the supplier lot it came from</span></h3>
+      <div class="tablewrap">
+        <table class="breakdown lines" id="inputs">
+          <thead><tr><th>Material</th><th>Supplier lot / GRN</th><th class="num">Weight, kg</th><th class="num">Cost of this quantity, <span class="cur"></span></th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn ghost small" id="add-input">+ Add input</button>
+
+      <h3 class="sub">Process losses <span class="hint">weight that left the batch and did not become product</span></h3>
+      <div class="tablewrap">
+        <table class="breakdown lines" id="losses">
+          <thead><tr><th>Stage</th><th class="num">Weight, kg</th><th class="num">Recovered, <span class="cur"></span> <span class="hint">if sold or reused</span></th><th>Note</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <datalist id="stage-list">
+        <option value="Roasting moisture"></option>
+        <option value="Drying moisture"></option>
+        <option value="Frying moisture"></option>
+        <option value="Grinding dust"></option>
+        <option value="Sieve rejects"></option>
+        <option value="Cleaning / stones / stalks"></option>
+        <option value="Brine / oil drained"></option>
+        <option value="Spillage"></option>
+        <option value="QC samples"></option>
+        <option value="Packing loss"></option>
+      </datalist>
+      <button type="button" class="btn ghost small" id="add-loss">+ Add loss</button>
+
+      <div class="row3 gap-top">
+        <div class="field">
+          <label for="b-output">Finished output, kg <span class="hint">weighed after packing or before</span></label>
+          <div class="inp"><input type="text" id="b-output" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="b-overhead">Process cost, <span class="cur"></span> <span class="hint">fuel, power, labour for this batch</span></label>
+          <div class="inp"><input type="text" id="b-overhead" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="b-note">Note</label>
+          <input type="text" id="b-note" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="result-primary" id="preview" hidden>
+        <div class="k">This batch, as last saved</div>
+        <div class="v" id="preview-cost"></div>
+        <div class="sub" id="preview-sub"></div>
+      </div>
+
+      <div class="btnrow">
+        <button type="submit" class="btn primary" id="save-batch">Save batch</button>
+        <button type="button" class="btn ghost" id="new-batch">Start a new batch</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ───────── batches ───────── -->
+  <section class="card panel" id="panel-batches" hidden>
+    <h2>Every batch, newest first</h2>
+    <div class="tablewrap">
+      <table class="breakdown wide" id="batch-table">
+        <thead><tr>
+          <th>Code</th><th>Date</th><th>Product</th><th class="num">In, kg</th><th class="num">Out, kg</th>
+          <th class="num">Yield</th><th class="num">Unaccounted</th><th class="num">Cost / finished kg</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="batch-empty" hidden>No batches yet. Log one under <strong>Log a batch</strong>.</p>
+    <p class="note">Unaccounted is input weight minus recorded losses minus output. A batch outside your mass-balance tolerance (<span id="tol-text"></span>) is marked: either a loss was not written down, a scale is off, or something left the floor. A negative figure means more came out than was recorded going in.</p>
+  </section>
+
+  <!-- ───────── products & consistency ───────── -->
+  <section class="card panel" id="panel-products" hidden>
+    <h2>Products</h2>
+    <div class="tablewrap">
+      <table class="breakdown wide" id="product-table">
+        <thead><tr><th>Product</th><th class="num">Batches</th><th class="num">Input, kg</th><th class="num">Output, kg</th><th class="num">Yield</th><th class="num">Target</th><th class="num">Cost / finished kg</th><th>Last batch</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="product-empty" hidden>No products yet.</p>
+
+    <div id="report" hidden>
+      <h3 class="sub" id="report-title"></h3>
+      <div class="counts" id="report-counts"></div>
+      <h3 class="sub">Where the weight goes</h3>
+      <div class="tablewrap">
+        <table class="breakdown" id="stage-table">
+          <thead><tr><th>Stage</th><th class="num">Total, kg</th><th class="num">Share of input</th><th class="num">Batches recording it</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <h3 class="sub">Batch to batch</h3>
+      <div class="tablewrap">
+        <table class="breakdown wide" id="consistency-table">
+          <thead><tr><th>Code</th><th>Date</th><th class="num">Yield</th><th class="num">z</th><th class="num">Cost / kg</th><th>Flags</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Yields are compared with the product's own mean. z is how many standard deviations a batch sits from it; beyond <span id="sigma-text"></span> σ the batch is flagged. It needs three batches before it means anything. Product totals are weighted by weight: a large batch counts for more than a trial run.</p>
+    </div>
+  </section>
+
+  <!-- ───────── price ───────── -->
+  <section class="card panel" id="panel-price" hidden>
+    <h2>Price from what a kilo really cost</h2>
+    <form id="price-form" novalidate>
+      <div class="row3">
+        <div class="field">
+          <label for="p-product">Product</label>
+          <select id="p-product"></select>
+        </div>
+        <div class="field">
+          <label for="p-last">Use the last <span class="hint">batches; blank for all</span></label>
+          <div class="inp"><input type="text" id="p-last" inputmode="numeric" value="5"></div>
+        </div>
+        <div class="field">
+          <label for="p-margin">Margin wanted, % of selling price</label>
+          <div class="inp has-suf"><input type="text" id="p-margin" inputmode="decimal" value="30"><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="p-pack">Pack size, grams</label>
+          <div class="inp has-suf"><input type="text" id="p-pack" inputmode="numeric" value="100"><span class="suf">g</span></div>
+        </div>
+        <div class="field">
+          <label for="p-current">Today's pack price, <span class="cur"></span> <span class="hint">optional, before GST / VAT</span></label>
+          <div class="inp"><input type="text" id="p-current" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="btnrow"><button type="submit" class="btn primary">Work it out</button></div>
+    </form>
+    <div id="price-out" hidden>
+      <div class="result-primary">
+        <div class="k" id="price-k"></div>
+        <div class="v" id="price-v"></div>
+        <div class="sub" id="price-sub"></div>
+      </div>
+      <table class="breakdown" id="price-table"><tbody></tbody></table>
+    </div>
+    <p class="note">Margin here is on the selling price, not a markup on cost: a 30 % margin on a cost of 70 is a price of 100, not 91. Prices round up to the paisa or centavo. Every figure excludes GST or VAT, and excludes packaging material, freight and selling costs unless you logged them as inputs or process cost.</p>
+  </section>
+
+  <!-- ───────── trace ───────── -->
+  <section class="card panel" id="panel-trace" hidden>
+    <h2>Which batches did a supplier lot go into?</h2>
+    <form id="trace-form" class="traceline" novalidate>
+      <div class="field">
+        <label for="t-lot">Input lot reference</label>
+        <input type="text" id="t-lot" list="lot-list" autocomplete="off">
+        <datalist id="lot-list"></datalist>
+      </div>
+      <button type="submit" class="btn primary">Trace</button>
+    </form>
+    <div id="trace-out" hidden>
+      <div class="counts" id="trace-counts"></div>
+      <div class="tablewrap">
+        <table class="breakdown" id="trace-table">
+          <thead><tr><th>Batch code</th><th>Date</th><th>Product</th><th>Material</th><th class="num">Lot used, kg</th><th class="num">Batch output, kg</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note">This is one step forward: lot to batch code. Where the packs of each batch went — which distributor, which invoice — is a sales record this tool does not keep. Lot references match ignoring case and spaces, so type them the same way every time.</p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <form id="settings-form" novalidate>
+      <div class="row3">
+        <div class="field">
+          <label for="s-market">Market <span class="hint">sets the currency label only</span></label>
+          <select id="s-market"><option value="IN">India (₹)</option><option value="PH">Philippines (₱)</option></select>
+        </div>
+        <div class="field">
+          <label for="s-tol">Mass-balance tolerance, % of input</label>
+          <div class="inp has-suf"><input type="text" id="s-tol" inputmode="decimal"><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="s-sigma">Flag a batch beyond, σ</label>
+          <div class="inp"><input type="text" id="s-sigma" inputmode="decimal"></div>
+        </div>
+      </div>
+      <h3 class="sub">Target yields <span class="hint">your own expectation per product; a batch below it is flagged</span></h3>
+      <table class="breakdown lines" id="targets"><thead><tr><th>Product</th><th class="num">Target yield, %</th><th></th></tr></thead><tbody></tbody></table>
+      <button type="button" class="btn ghost small" id="add-target">+ Add target</button>
+      <div class="btnrow"><button type="submit" class="btn primary">Save settings</button></div>
+    </form>
+    <h3 class="sub">Your data</h3>
+    <p class="hint">Everything is in one JSON file on this machine: <code id="data-path"></code>. Back it up by copying that file.</p>
+    <div class="btnrow"><a class="btn ghost" href="api/ledger.csv" download>Download the ledger as CSV</a></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>A costing aid, not an accounting or regulatory record</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

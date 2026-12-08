@@ -1,0 +1,60 @@
+/* Batch Yield Ledger — the few components the shared kit does not carry: tabs,
+   the flash line, editable line tables, count tiles and flag chips. Built from
+   the kit's tokens so light and dark both work. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 24px 0 8px; font-size: .98rem; }
+.panel h3.sub .hint, .hint { font-weight: 400; font-size: .8rem; color: var(--ink-3); }
+.panel p.hint { font-size: .85rem; max-width: 72ch; }
+.gap-top { margin-top: 18px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+input[type=date] { width: 100%; font: inherit; font-size: .95rem; padding: 10px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+input[type=date]:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.codeline, .traceline { display: flex; gap: 8px; align-items: end; }
+.traceline .field { flex: 1; margin: 0; }
+.btn.small { font-size: .8rem; padding: 7px 11px; font-weight: 500; }
+.codeline .btn.small { flex: none; }
+
+/* editable line tables */
+.tablewrap { overflow-x: auto; }
+table.lines td { padding: 4px 4px; vertical-align: middle; }
+table.lines input { padding: 8px 10px; font-size: .88rem; }
+table.lines td.num input { text-align: right; font-family: var(--mono); }
+table.lines td.x { width: 1%; }
+table.wide { min-width: 760px; }
+table.breakdown button.rowbtn { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); white-space: nowrap; }
+table.breakdown button.rowbtn:hover { color: var(--ink); border-color: var(--ink-3); }
+table.breakdown button.danger:hover { color: var(--bad); border-color: var(--bad); }
+table.breakdown td.acts { white-space: nowrap; text-align: right; }
+table.breakdown td.mono { font-family: var(--mono); font-size: .82rem; }
+table.breakdown tr.off td { background: color-mix(in srgb, var(--warn) 8%, transparent); }
+table.breakdown tr.picked td { background: color-mix(in srgb, var(--tool) 8%, transparent); }
+
+/* count tiles */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 120px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; }
+.counts .c .n { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+
+/* flag chips */
+.chip { display: inline-block; font-family: var(--mono); font-size: .72rem; padding: 2px 7px; margin: 1px 4px 1px 0;
+  border-radius: 6px; border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--warn); background: var(--surface-2); }
+.chip.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+
+@media (max-width: 720px) {
+  .row3, .row2 { grid-template-columns: 1fr; }
+}
+@media print {
+  .tabs, .flash, .btn { display: none; }
+}

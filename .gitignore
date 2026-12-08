@@ -1,0 +1,16 @@
+# the built binary
+/process-food-batch-yield-ledger
+/process-food-batch-yield-ledger.exe
+
+# the ledger — this is the owner's production and cost data, never commit it
+*-data.json
+*-data.json.tmp-*
+batch-ledger.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/

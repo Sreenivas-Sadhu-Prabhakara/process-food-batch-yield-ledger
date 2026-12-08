@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Process-Food Batch Yield Ledger · Open MSME</title>
+<meta name="description" content="A free, single-binary production ledger for masala, pickle, namkeen and roastery units in India and the Philippines: log each batch's inputs, process losses and output to get true yield, cost per finished kilogram, batch-to-batch consistency and lot traceability.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Batch Yield Ledger <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food processing · India and the Philippines</p>
+    <h1>Process-food batch yield ledger: what a finished kilo really costs</h1>
+    <p class="lede">A masala unit buys 100 kg of seed and sells 89 kg of powder. Roasting drives off water, the grinder throws dust, the sieve rejects the coarse end — and the price list was set as if 100 kg went in and 100 kg came out. This ledger logs every batch and works out the true yield, the cost of a finished kilogram, how steady your batches are, and which batches a supplier lot went into.</p>
+    <div class="who">
+      <span class="pill">Spice and masala, pickle, namkeen and snack, roastery micro-units</span>
+      <span class="pill reg">Batch / lot code on the pack · FSSAI licence · PH FDA LTO</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>Each production run is one batch, identified by the code you print on its packs. For each batch you record:</p>
+    <ul>
+      <li><strong>Inputs</strong> — every raw material, oil and salt charged to it, its weight, what that quantity cost, and the supplier lot or goods-received reference it came from.</li>
+      <li><strong>Process losses</strong> — weight that left at a named stage and did not become product: roasting, drying or frying moisture, grinding dust, sieve rejects, drained brine or oil, spillage, QC samples. If a loss was sold or reused (sieve tailings sold as a lower grade), what it fetched is credited back.</li>
+      <li><strong>Output</strong> — finished weight off the line, and the batch's process cost: fuel, power, labour.</li>
+    </ul>
+    <p>From that the tool works out, for every batch:</p>
+    <ul>
+      <li><strong>Yield %</strong> = output ÷ input weight.</li>
+      <li><strong>Mass balance</strong> — input − recorded losses − output. Weight nobody wrote down is <em>unaccounted</em>; a batch outside your tolerance (±1 % by default) is flagged, because unexplained weight is either a scale problem, an unrecorded loss or product walking out.</li>
+      <li><strong>Cost per finished kg</strong> = (material + process cost − recovered value) ÷ output kg, shown beside the <em>input</em> cost per kg most owners price from, so the gap is visible.</li>
+    </ul>
+    <p>Across batches of the same product it gives a <strong>consistency report</strong> — mean, standard deviation and coefficient of variation of yield, min and max, a z-score per batch with batches beyond 2.0 σ flagged (from three batches up), batches below your own target yield, and which loss stage takes the most weight. A <strong>pricing view</strong> turns the weighted cost of your last N batches into a selling price per kg and per pack at the margin you want, and tells you the margin your current pack price is really making. A <strong>lot trace</strong> lists every batch that drew on a given supplier lot.</p>
+
+    <h2>Worked example</h2>
+    <p>Garam masala, batch <code>GM-261201-01</code>, India:</p>
+    <table class="breakdown">
+      <thead><tr><th>Line</th><th class="num">kg</th><th class="num">₹</th></tr></thead>
+      <tbody>
+        <tr><td>Coriander seed, lot COR-2611-A</td><td class="num">10.000</td><td class="num">1,800.00</td></tr>
+        <tr><td>Cumin, lot CUM-0042</td><td class="num">4.000</td><td class="num">1,400.00</td></tr>
+        <tr><td>Black pepper, lot PEP-17</td><td class="num">2.000</td><td class="num">1,300.00</td></tr>
+        <tr><td>Cardamom, clove, cinnamon, lot WS-0907</td><td class="num">4.000</td><td class="num">2,500.00</td></tr>
+        <tr><td><strong>Input</strong></td><td class="num"><strong>20.000</strong></td><td class="num"><strong>7,000.00</strong></td></tr>
+        <tr><td>Loss: roasting moisture</td><td class="num">1.200</td><td class="num"></td></tr>
+        <tr><td>Loss: grinding dust</td><td class="num">0.400</td><td class="num"></td></tr>
+        <tr><td>Loss: sieve rejects, sold as lower grade</td><td class="num">0.500</td><td class="num">−50.00</td></tr>
+        <tr><td>Process cost (fuel, power, labour)</td><td class="num"></td><td class="num">900.00</td></tr>
+        <tr><td><strong>Finished output</strong></td><td class="num"><strong>17.750</strong></td><td class="num"></td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>Yield 88.75 %; recorded losses 10.50 %; unaccounted 0.150 kg (0.75 %) — inside the ±1 % tolerance, so it balances.</li>
+      <li>Net batch cost ₹7,000 + ₹900 − ₹50 = <strong>₹7,850.00</strong>.</li>
+      <li>Raw material per <em>input</em> kg: ₹350.00. Real cost per <em>finished</em> kg: ₹7,850 ÷ 17.75 = <strong>₹442.25</strong> — about 26 % more than the number a price list built on raw material would use.</li>
+      <li>At a 35 % margin on selling price, that is ₹680.39 a kg, or ₹68.05 for a 100 g pack (pack cost ₹44.23). A pack selling today at ₹60.00 is making 26.28 %, not 35 %.</li>
+    </ul>
+    <p>These figures are the tool's own output for that batch; they are pinned in its test suite (<code>TestWorkedExampleMetrics</code>, <code>TestPriceWorkedExample</code>).</p>
+
+    <h2>The rules it touches</h2>
+    <p>This is a costing and production-record tool. It does not file anything and is connected to no government system. Three requirements shape what it records:</p>
+    <ul>
+      <li><strong>FSSAI licence or registration (India)</strong> — under the <strong>Food Safety and Standards Act, 2006</strong> and the <strong>Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011</strong>, a manufacturer operates under a licence or registration. Keeping batch-wise records of inputs and output is ordinary practice under that licence; check the conditions of your own licence for what records it requires. This ledger keeps yield and input records; it is not a substitute for those conditions.</li>
+      <li><strong>Batch or lot identification on the label</strong> — the <strong>Food Safety and Standards (Labelling and Display) Regulations, 2020</strong> in India require a lot, code or batch identification on a pre-packaged food. In the Philippines, FDA labelling rules for prepackaged food likewise call for a lot or batch identification; check the current FDA circular for your product category. The tool proposes codes in the form <code>PREFIX-YYMMDD-NN</code>, but accepts whatever code you already print.</li>
+      <li><strong>FDA licence to operate (Philippines)</strong> — a food manufacturer holds an LTO from the Food and Drug Administration under the <strong>Food and Drug Administration Act of 2009 (Republic Act No. 9711)</strong>. The <strong>Food Safety Act of 2013 (Republic Act No. 10611)</strong> sets traceability as a duty of food business operators. The lot trace here is one step forward — supplier lot to your batch — and you keep the step from batch to customer in your sales records.</li>
+    </ul>
+    <p>No rate, threshold or section number is encoded. The two thresholds the tool uses — the ±1 % mass-balance tolerance and the 2.0 σ consistency flag — are this tool's own conventions, labelled as such and editable in <strong>Settings</strong>.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/process-food-batch-yield-ledger
+cd process-food-batch-yield-ledger
+
+# build once, then run the binary anywhere
+go build -o process-food-batch-yield-ledger .
+./process-food-batch-yield-ledger
+
+# or run straight from source
+go run .
+
+# choose a different port or data file
+./process-food-batch-yield-ledger -addr 127.0.0.1:8137 -data ~/batches.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, printed at startup and shown in the interface. It is written with owner-only permissions and atomically — to a temporary file, then renamed into place — so an interrupted write cannot corrupt what you had. Back it up by copying that file. The whole ledger also downloads as a CSV with every worked figure.</p>
+    <p>Weights are stored as whole grams and money as whole paise or centavos. Decimals you type are parsed exactly; there is no floating-point arithmetic anywhere on a money figure. Nothing leaves your machine: no account, no telemetry, no third-party script or font, no outbound connection of any kind.</p>
+
+    <div class="note">
+      <p><strong>Scope.</strong> This is a costing aid. It is not an accounting system, an inventory or stock ledger, a GST or VAT tool, or a regulatory record in itself. It does not track packaging material, shelf life or expiry dates, and it does not trace from batch to customer. It knows only what you typed: a loss you did not weigh shows up as unaccounted, not as a cause. Prices it suggests exclude GST or VAT.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
